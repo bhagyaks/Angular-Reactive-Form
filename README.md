@@ -1,6 +1,23 @@
 # HotelApp
 
+A simple Angular application demonstrating how to use **Reactive Forms** in Angular.
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.2.
+
+## 🚀 Features
+
+✔ Uses `FormGroup`, `FormControl`, and `FormBuilder`  
+✔ Form validation (required fields, custom logic)  
+✔ Reactive form value and status tracking  
+✔ Submit form and handle responses  
+✔ Modular, component-driven architecture :contentReference[oaicite:2]{index=2}
+
+
+<img width="1428" height="492" alt="image" src="https://github.com/user-attachments/assets/9a996b67-3f62-407b-a90e-af452901ac8c" />
+
+<img width="1464" height="655" alt="image" src="https://github.com/user-attachments/assets/c1c87f5a-11d7-482d-9480-9185636784d1" />
+
+
 
 ## Development server
 
