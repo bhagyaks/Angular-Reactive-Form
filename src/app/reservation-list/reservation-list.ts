@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { Reservation } from '../reservation/reservation';
 import { Reservation as IReservation } from '../models/reservation';
 import { OnInit } from '@angular/core';
+import { Observable } from 'rxjs';
+
 @Component({
   selector: 'app-reservation-list',
   standalone: false,
@@ -9,12 +11,12 @@ import { OnInit } from '@angular/core';
   styleUrl: './reservation-list.css',
 })
 export class ReservationList implements OnInit {
-  reservations: IReservation[] = [];
-  constructor(public reservationService: Reservation) {}
-  ngOnInit() {
-    this.reservations = this.reservationService.getReservations();
+  reservations$: Observable<IReservation[]> | undefined;
+  constructor(private reservationService: Reservation) {}
+  ngOnInit(): void {
+    this.reservations$ = this.reservationService.getReservations();
   }
   onDelete(id: string) {
-    this.reservationService.deleteReservation(id);
+    this.reservationService.deleteReservation(id).subscribe();
   }
 }

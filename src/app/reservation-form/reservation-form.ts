@@ -27,10 +27,9 @@ export class ReservationForm implements OnInit {
     });
     let id = this.activatedRoute.snapshot.paramMap.get('id');
     if (id) {
-      let existingReservation = this.reservationService.getReservationById(id);
-      if (existingReservation) {
-        this.reservation.patchValue(existingReservation);
-      }
+      this.reservationService
+        .getReservationById(id)
+        .subscribe((data) => this.reservation.patchValue(data));
     }
   }
   get formControls() {
@@ -43,9 +42,9 @@ export class ReservationForm implements OnInit {
     let newReservation = this.reservation.value;
     let id = this.activatedRoute.snapshot.paramMap.get('id');
     if (id) {
-      this.reservationService.updateReservation(id, newReservation);
+      this.reservationService.updateReservation(id, newReservation).subscribe();
     } else {
-      this.reservationService.addReservation(newReservation);
+      this.reservationService.addReservation(newReservation).subscribe();
     }
     this.reservation.reset();
     this.router.navigate(['/list']);
